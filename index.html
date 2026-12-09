@@ -8,13 +8,28 @@
 </head>
 <body>
 <header>
-  <h1>实时天气看板</h1>
-  <p>Live Weather Dashboard · 数据来源 Open-Meteo，免费、无需 API Key</p>
+  <div class="header-inner">
+    <div>
+      <h1>实时天气看板</h1>
+      <p>Live Weather Dashboard · 数据来源 Open-Meteo，免费、无需 API Key</p>
+    </div>
+    <button id="themeToggle" type="button" aria-label="切换深色模式">深色模式</button>
+  </div>
 </header>
 
 <main>
+  <section class="search-wrap" aria-label="搜索城市">
+    <label for="searchInput">搜索城市</label>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="输入城市名，如 西安、Tokyo、Paris" autocomplete="off">
+      <button id="searchBtn" type="button">搜索</button>
+    </div>
+    <p id="searchStatus" class="muted" role="status"></p>
+    <ul id="searchResults" class="search-results"></ul>
+  </section>
+
   <section class="controls">
-    <label>城市
+    <label>快捷城市
       <select id="citySelect">
         <option value="31.23,121.47">上海</option>
         <option value="39.90,116.40">北京</option>
@@ -23,21 +38,32 @@
         <option value="30.57,104.07">成都</option>
       </select>
     </label>
-    <button id="refreshBtn">刷新数据</button>
+    <button id="refreshBtn" type="button">刷新数据</button>
     <span id="updatedAt" class="muted">尚未加载</span>
   </section>
 
-  <section id="cards" class="cards">
+  <h2 id="cityTitle" class="city-title">上海</h2>
+
+  <section id="cards" class="cards" aria-label="当前天气">
     <div class="card"><span class="label">当前温度</span><strong id="temp">--</strong></div>
+    <div class="card"><span class="label">天气状况</span><strong id="condition">--</strong></div>
     <div class="card"><span class="label">体感温度</span><strong id="feels">--</strong></div>
     <div class="card"><span class="label">湿度</span><strong id="humidity">--</strong></div>
     <div class="card"><span class="label">风速</span><strong id="wind">--</strong></div>
   </section>
 
   <section class="chart-wrap">
-    <h2>未来 24 小时温度</h2>
+    <h2>未来 24 小时温度 · Next 24 Hours</h2>
+    <p class="muted chart-range"><span id="chartMin">最低 --</span> · <span id="chartMax">最高 --</span></p>
     <canvas id="chart" width="800" height="220"></canvas>
-    <p id="status" class="muted">正在加载…</p>
+    <p id="status" class="muted" role="status">正在加载…</p>
+  </section>
+
+  <section class="forecast-wrap">
+    <h2>未来 7 天预报 · 7-Day Forecast</h2>
+    <div id="forecastList" class="forecast-list">
+      <p class="muted">正在加载…</p>
+    </div>
   </section>
 </main>
 
